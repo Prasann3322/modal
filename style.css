@@ -1,0 +1,79 @@
+
+/* ===== Modal Size ===== */
+.modal-dialog {
+  max-width: 50vw;
+  height: 80vh;
+  perspective: 1200px;
+}
+
+.modal-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* ===== Scrollable Body ===== */
+.modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+/* Optional smooth scrollbar */
+.modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+.modal-body::-webkit-scrollbar-thumb {
+  background: #bbb;
+  border-radius: 10px;
+}
+
+/* ===== Close Icon ===== */
+.close-icon {
+  position: absolute;
+  bottom: 15px;
+  right: 20px;
+  font-size: 22px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.3s ease;
+}
+
+.close-icon:hover {
+  transform: scale(1.2);
+}
+
+/* ===== Flip Close Animation ===== */
+@keyframes flipOut {
+  0% {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: rotateX(180deg);
+    opacity: 1;
+  }
+  100% {
+    transform: rotateX(360deg);
+    opacity: 1;
+  }
+}
+
+.modal-content.animate-flip {
+  animation: flipOut 1s ease-in-out forwards;
+}
+
+/* Darker backdrop */
+.modal-backdrop.show {
+  opacity: 0.85;
+}
+.modal.fade .modal-dialog {
+  transition: transform 0.6s ease-out;
+}
+
+.modal.fade {
+  transition: opacity 0.6s ease;
+}
